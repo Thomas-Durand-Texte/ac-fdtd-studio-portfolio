@@ -1,0 +1,12 @@
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local agent files: commit scripts, agent guide and working notes (not published)
+.claude/
+CLAUDE.md
+docs/HANDOFF.md
+
+# Raw screen captures (originals of media/, French file names, large .mov)
+raw/
