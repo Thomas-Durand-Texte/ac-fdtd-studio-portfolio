@@ -13,3 +13,7 @@ raw/
 
 # Local editor workspace
 .quire/
+
+# Working notes: the capture checklist, and a draft check that uses the private studio's engine adapter
+docs/SHOT-LIST.md
+validation/
