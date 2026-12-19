@@ -39,7 +39,7 @@ This repository is the **portfolio write-up**: what the studio does, screenshots
   </picture>
 </p>
 
-<sub>**The field during a run.** A horizontal slice through the source, 8 ms after the impulse: the direct wavefront and its first reflections off two walls, with the replay transport below.</sub>
+<sub>**The field during a run.** A horizontal slice through the source, about 9 ms after the impulse: the direct wavefront and its first reflections off two walls, with the replay transport below.</sub>
 
 <p align="center">
   <picture>

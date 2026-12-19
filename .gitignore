@@ -10,3 +10,6 @@ docs/HANDOFF.md
 
 # Raw screen captures (originals of media/, French file names, large .mov)
 raw/
+
+# Local editor workspace
+.quire/
