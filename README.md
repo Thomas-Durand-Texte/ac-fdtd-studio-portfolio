@@ -4,7 +4,7 @@ A desktop app for **building, running and listening to wave-based room-acoustic 
 
 This repository is the **portfolio write-up**: what the studio does, screenshots, and the auralisation demo built on the same solver. The studio's source code is private.
 
-> **▶ Listen to it in the browser: auralisation demo** · _[placeholder: link added once the page is deployed]_. Pick a room, a wall absorption and a listening position, and hear a dry sample through a simulated impulse response, in mono or binaural.
+> **▶ Listen to it in the browser: [auralisation demo](https://ac-fdtd-auralisation-web.thomas-durandtexte.workers.dev/)**. Pick a room, a wall absorption and a listening position, and hear a dry sample through a simulated impulse response, in mono or binaural.
 >
 > **▶ The solver: [`ac-fdtd`](https://github.com/Thomas-Durand-Texte/ac-fdtd)** (open source). Staggered-grid acoustic FDTD in 2D and 3D, with NumPy, PyTorch and compiled C backends.
 >
@@ -70,13 +70,14 @@ This repository is the **portfolio write-up**: what the studio does, screenshots
 
 ## The auralisation demo
 
-A separate static web page built on the same solver, made to be **listened to**: _[placeholder: demo link]_.
+A separate static web page built on the same solver, made to be **listened to**: [ac-fdtd-auralisation-web.thomas-durandtexte.workers.dev](https://ac-fdtd-auralisation-web.thomas-durandtexte.workers.dev/).
 
-- **Nine simulated rooms.** An office, a classroom and a hall-like box, each with live, medium and dry walls, and three listening positions in each. Each room is one 3D run of the pressure-only C kernel, computed offline.
+- **Eleven simulated scenes.** An office, a classroom and a hall-like box, each with live, medium and dry walls, plus the classroom with and without a 2 m rigid screen, so the A/B comparison plays its acoustic shadow. Three listening positions in each. Each scene is one 3D run of the pressure-only C kernel, computed offline.
 - **First-order Ambisonics from the grid.** Each listening position records pressure and six particle-velocity probes around the cell. Pressure gives W, and −ρc times the cell-centred, time-aligned velocity gives X, Y and Z, with no microphone model or encoding filter. A test checks the result against the analytic monopole: within 5 % in magnitude and 0.1 time step in alignment.
 - **In the browser.** WebAudio convolves a dry sample (or your own file) with the impulse response, in mono or **binaural**. Binaural uses eight virtual loudspeakers and a spherical-head model, with a head-turn slider. The page also has an A/B comparison, the decay curve, a T30 / EDT / C50 / C80 table and a wavefront snapshot.
 - **Checked against theory.** Measured T30 follows the Sabine estimate, for example 2.1 s against 2.3 s in the live hall. The direct sound's direction in B-format matches the geometric azimuth within a few degrees at every position.
-- **Stated limits.** The impulse responses are valid up to the grid's frequency limit: a few kHz, set per room. The walls are frequency-flat and there is no air absorption. The binaural rendering uses a spherical head, not a measured HRTF.
+- **Upper band.** The simulation stops at a few kHz (2 to 4 kHz, set per room), because the cost grows as the fourth power of frequency. Above a crossover the page adds image sources of the box and a statistical tail, level-matched to the simulation in the overlap band; with the screen, the image paths bend round its edges with a diffraction loss. A toggle plays the simulation alone for comparison.
+- **Stated limits.** The walls are frequency-flat and the simulation has no air absorption (the upper band does). The binaural rendering uses a spherical head, not a measured HRTF.
 
 ## How it is built
 
